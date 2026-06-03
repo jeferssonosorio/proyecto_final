@@ -1,0 +1,45 @@
+---
+description: Frontend standards — clean architecture, SOLID, OOP, English code (Physio Story)
+globs: frontend/**
+alwaysApply: false
+---
+
+# Frontend-only guidelines
+
+These rules apply **only** when editing files under `frontend/`. See `frontend/AGENTS.md` for full detail.
+
+## Code language
+
+- **All code must be in English:** names, comments, errors, commits.
+- UI strings shown to end users may be Spanish when required.
+- Never use Spanish identifiers (`pacienteService` → `patientService`).
+
+## Architecture (clean)
+
+Layer `src/` as: `domain` → `application` → `infrastructure` / `presentation` → `shared`.
+
+- Domain: entities, invariants; no Vue or HTTP.
+- Application: use cases and ports; no Vue components.
+- Infrastructure: HTTP, mappers, adapters.
+- Presentation: `.vue`, composables, views, router.
+
+Dependencies point inward. No `fetch` in `.vue` files. No business logic in templates.
+
+## SOLID + OOP
+
+- Single-purpose components and composables.
+- Ports (`PatientRepository`) with swappable infrastructure implementations.
+- Classes for domain entities; use cases orchestrate one user action.
+- Inject dependencies; avoid global API singletons.
+
+## Vue 3
+
+- `<script setup>` + Composition API.
+- Presentational vs container components.
+- `PascalCase` components, `camelCase` composables (`usePatientList.js`).
+
+## New feature checklist
+
+`domain` entity → `application` port + use case → `infrastructure` adapter → `presentation` composable + view + dumb components.
+
+Run `npm run build` before finishing frontend work.
